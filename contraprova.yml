@@ -1,0 +1,11 @@
+versao: 1
+cobranca_duplicada:
+  pasta: Sistema de restaurante
+  preparar:
+    - pnpm install --frozen-lockfile
+    - pnpm run db:migrate
+  cenario: contraprova/pagamento-repetido.test.ts
+  destino: server/contraprova.test.ts
+  esperados:
+    - pagamento repetido grava uma vez por operação
+    - aviso repetido é reconhecido como já processado
