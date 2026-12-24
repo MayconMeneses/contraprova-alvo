@@ -110,7 +110,8 @@ export const adminTablesRouter = router({
       operationId: z.string().min(8).max(64).regex(/^[a-zA-Z0-9-]+$/).optional(),
     }))
     .mutation(async ({ input }) => {
-      await recordBillPayment(input.sessionId, { ...input, clientOperationId: input.operationId });
+      const { sessionId, method, amountCents, payerLabel } = input;
+      await recordBillPayment(sessionId, { method, amountCents, payerLabel });
       return getSessionWithOrders(input.sessionId);
     }),
   closeSession: commandsRestaurantProcedure.input(z.object({ sessionId: z.number().int().positive() })).mutation(async ({ input, ctx }) => {
